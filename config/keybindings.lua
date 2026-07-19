@@ -38,6 +38,10 @@ return function(config)
     -- Reload config
     { key = 'r',   mods = 'LEADER',       action = act.ReloadConfiguration },
 
+    -- Ganti tab pakai Ctrl+Shift+Left/Right
+    { key = 'LeftArrow',  mods = 'CTRL|SHIFT', action = act.ActivateTabRelative(-1) },
+    { key = 'RightArrow', mods = 'CTRL|SHIFT', action = act.ActivateTabRelative(1) },
+
     -- Command palette & launcher
     { key = 'p',   mods = 'CTRL|SHIFT',   action = act.ActivateCommandPalette },
     { key = 'l',   mods = 'CTRL|SHIFT',   action = act.ShowLauncher },

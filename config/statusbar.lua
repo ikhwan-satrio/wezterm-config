@@ -4,6 +4,9 @@ return function()
   wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
     local process = tab.active_pane.foreground_process_name
     process = process:match('([^/\\]+)$') or process
+    process = process:gsub('^%.', '')
+    process = process:gsub('%-unwrapped.*$', '')
+    process = process:gsub('%-wrapped.*$', '')
 
     local icons = {
       nvim    = '',
@@ -22,7 +25,7 @@ return function()
       cargo   = '',
       docker  = '󰡨',
     }
-    local icon = icons[process:lower()] or '󰚩'
+    local icon = icons[process:lower()] or process
 
     local index = tab.tab_index + 1
     local text = string.format('[%d: %s ]', index, icon)

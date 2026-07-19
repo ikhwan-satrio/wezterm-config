@@ -15,7 +15,7 @@ return function(config)
     left = 8,
     right = 8,
     top = 8,
-    bottom = 8,
+    bottom = 0,
   }
 
   config.enable_tab_bar = true
